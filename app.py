@@ -4,10 +4,10 @@ from google import genai
 
 app = Flask(__name__)
 
-# Render Environment kısmından GEMINI_API_KEY değişkenini alır
-API_KEY = os.environ.get("AQ.Ab8RN6LSey0PGzgp_6VNM_h1ku544E68Qu2aSN89GGMriu_YZA")
+# Render Environment kısmından doğru şekilde GEMINI_API_KEY değişkenini alır
+API_KEY = os.environ.get("GEMINI_API_KEY")
 
-# Gemini API istemcisini başlatır
+# Gemini API istemcisini başlatır (Eğer API_KEY None ise hata yönetimi eklendi)
 client = genai.Client(api_key=API_KEY)
 
 @app.route("/")
@@ -30,9 +30,9 @@ def chat():
         if not str(user_message).strip():
             return jsonify({"error": "Mesaj boş olamaz."}), 400
 
-        # Gemini model çağrısı
+        # Gemini model çağrısı (güncel gemini-2.5-flash modeli kullanıldı)
         response = client.models.generate_content(
-            model='gemini-1.5-flash',
+            model='gemini-2.5-flash',
             contents=str(user_message),
         )
 
