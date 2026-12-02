@@ -5,7 +5,7 @@ from google import genai
 app = Flask(__name__)
 
 # Render Environment kısmından GEMINI_API_KEY değişkenini alır
-API_KEY = os.environ.get("GEMINI_API_KEY")
+API_KEY = os.environ.get("AQ.Ab8RN6LSey0PGzgp_6VNM_h1ku544E68Qu2aSN89GGMriu_YZA")
 
 # Gemini API istemcisini başlatır
 client = genai.Client(api_key=API_KEY)
