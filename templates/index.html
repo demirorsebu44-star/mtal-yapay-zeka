@@ -508,18 +508,19 @@
             const typingId = addTypingIndicator();
 
             try {
-                const formData = new FormData();
-                formData.append('mesaj', text);
-
+                // DÜZELTME: Python tarafıyla tam uyumlu olması için JSON formatında gönderiyoruz
                 const response = await fetch('/chat', {
                     method: 'POST',
-                    body: formData
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ message: text })
                 });
 
                 const data = await response.json();
                 removeMessage(typingId);
 
-                const reply = data.cevap || data.error || 'Bir yanıt alınamadı.';
+                const reply = data.cevap || data.response || data.error || 'Bir yanıt alınamadı.';
                 playSound('bot');
                 addMessage(reply, 'bot');
 
