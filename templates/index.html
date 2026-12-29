@@ -1,606 +1,305 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MTAL Yapay Zekâ - Premium</title>
-    <!-- FontAwesome & Google Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <!-- Marked.js (Markdown Desteği) -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        body {
-            background: #090d16;
-            color: #f8fafc;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .ambient-bg {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            z-index: 0;
-        }
-
-        .blob {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.35;
-            animation: float 10s infinite alternate ease-in-out;
-        }
-
-        .blob-1 { top: -10%; left: -10%; width: 400px; height: 400px; background: #3b82f6; }
-        .blob-2 { bottom: -10%; right: -10%; width: 500px; height: 500px; background: #8b5cf6; }
-        .blob-3 { top: 40%; left: 40%; width: 300px; height: 300px; background: #ec4899; }
-
-        @keyframes float {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(30px, 50px) scale(1.1); }
-        }
-
-        #loginOverlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(9, 13, 22, 0.85);
-            backdrop-filter: blur(15px);
-            z-index: 100;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: opacity 0.5s ease;
-        }
-
-        .login-card {
-            background: rgba(30, 41, 59, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 40px;
-            border-radius: 24px;
-            width: 90%;
-            max-width: 420px;
-            text-align: center;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-        }
-
-        .login-card i.logo-icon {
-            font-size: 50px;
-            background: linear-gradient(135deg, #60a5fa, #a855f7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 15px;
-        }
-
-        .login-card h2 {
-            font-size: 24px;
-            font-weight: 800;
-            margin-bottom: 8px;
-        }
-
-        .login-card p {
-            color: #94a3b8;
-            font-size: 14px;
-            margin-bottom: 25px;
-        }
-
-        .input-group input {
-            width: 100%;
-            padding: 14px 18px;
-            background: rgba(15, 23, 42, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 12px;
-            color: #fff;
-            font-size: 15px;
-            outline: none;
-            margin-bottom: 15px;
-        }
-
-        .login-btn {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
-            border: none;
-            border-radius: 12px;
-            color: #fff;
-            font-weight: 600;
-            font-size: 16px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .login-btn:hover {
-            transform: translateY(-2px);
-        }
-
-        .shake {
-            animation: shake 0.4s ease-in-out;
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-10px); }
-            75% { transform: translateX(10px); }
-        }
-
-        .chat-app {
-            position: relative;
-            z-index: 1;
-            width: 90%;
-            max-width: 850px;
-            height: 88vh;
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 24px;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-        }
-
-        .header {
-            padding: 18px 25px;
-            background: rgba(30, 41, 59, 0.6);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .user-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .avatar {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #3b82f6, #ec4899);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-weight: 800;
-            font-size: 18px;
-            flex-shrink: 0;
-        }
-
-        .user-details h3 {
-            font-size: 16px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .user-details span.status {
-            font-size: 12px;
-            color: #10b981;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .user-details span.status::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            background: #10b981;
-            border-radius: 50%;
-            display: inline-block;
-        }
-
-        .header-actions {
-            display: flex;
-            gap: 10px;
-        }
-
-        .icon-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: #94a3b8;
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .icon-btn:hover {
-            background: rgba(255, 255, 255, 0.15);
-            color: #fff;
-        }
-
-        .icon-btn.active {
-            color: #3b82f6;
-            border-color: #3b82f6;
-        }
-
-        .chat-body {
-            flex: 1;
-            padding: 25px 30px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .message {
-            display: flex;
-            gap: 12px;
-            max-width: 80%;
-        }
-
-        .message.user {
-            align-self: flex-end;
-            flex-direction: row-reverse;
-        }
-
-        .msg-avatar {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 14px;
-            flex-shrink: 0;
-        }
-
-        .message.bot .msg-avatar { background: linear-gradient(135deg, #6366f1, #a855f7); }
-        .message.user .msg-avatar { background: linear-gradient(135deg, #2563eb, #3b82f6); }
-
-        .msg-content {
-            background: rgba(30, 41, 59, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 14px 18px;
-            border-radius: 18px;
-            font-size: 15px;
-            line-height: 1.6;
-            color: #e2e8f0;
-            word-break: break-word;
-        }
-
-        .message.user .msg-content {
-            background: #2563eb;
-            color: #fff;
-            border-top-right-radius: 4px;
-        }
-
-        .message.bot .msg-content {
-            border-top-left-radius: 4px;
-        }
-
-        .chat-footer {
-            padding: 18px 25px;
-            background: rgba(30, 41, 59, 0.6);
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            gap: 12px;
-        }
-
-        .chat-input {
-            flex: 1;
-            background: rgba(15, 23, 42, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 14px;
-            padding: 14px 20px;
-            color: #fff;
-            font-size: 15px;
-            outline: none;
-        }
-
-        .send-btn {
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
-            border: none;
-            color: #fff;
-            width: 50px;
-            height: 50px;
-            border-radius: 14px;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 18px;
-        }
-
-        .admin-badge {
-            background: linear-gradient(135deg, #f59e0b, #ef4444);
-            color: #fff;
-            font-size: 10px;
-            font-weight: 800;
-            padding: 2px 8px;
-            border-radius: 20px;
-            text-transform: uppercase;
-        }
-
-        .typing-dots { display: flex; gap: 5px; padding: 8px 4px; }
-        .typing-dots span {
-            width: 8px; height: 8px; background: #94a3b8; border-radius: 50%;
-            animation: dotPulse 1.4s infinite ease-in-out both;
-        }
-        .typing-dots span:nth-child(1) { animation-delay: -0.32s; }
-        .typing-dots span:nth-child(2) { animation-delay: -0.16s; }
-
-        @keyframes dotPulse {
-            0%, 80%, 100% { transform: scale(0); }
-            40% { transform: scale(1); }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MTAL Yapay Zekâ - LinuxBot</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',sans-serif}
+body{background:#090d16;color:#f8fafc;height:100vh;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.ambient-bg{position:fixed;inset:0;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;animation:float 10s infinite alternate}
+.blob-1{top:-10%;left:-10%;width:400px;height:400px;background:#3b82f6}
+.blob-2{bottom:-10%;right:-10%;width:500px;height:500px;background:#8b5cf6}
+.blob-3{top:40%;left:40%;width:300px;height:300px;background:#ec4899}
+@keyframes float{to{transform:translate(30px,50px) scale(1.1)}}
+#loginOverlay{position:fixed;inset:0;background:rgba(9,13,22,.88);backdrop-filter:blur(15px);z-index:100;display:flex;justify-content:center;align-items:center}
+.login-card{background:rgba(30,41,59,.9);border:1px solid #ffffff20;padding:35px;border-radius:24px;width:90%;max-width:420px;text-align:center;box-shadow:0 20px 50px #0008}
+.logo-icon{font-size:50px;background:linear-gradient(135deg,#60a5fa,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:15px}
+.login-card h2{font-size:24px;font-weight:800;margin-bottom:8px}
+.login-card p{color:#94a3b8;font-size:14px;margin-bottom:25px}
+.input-group input{width:100%;padding:14px 18px;background:#0f172acb;border:1px solid #ffffff25;border-radius:12px;color:white;font-size:15px;outline:none;margin-bottom:14px}
+.login-btn{width:100%;padding:14px;background:linear-gradient(135deg,#2563eb,#7c3aed);border:0;border-radius:12px;color:white;font-weight:600;font-size:16px;cursor:pointer;margin-bottom:10px}
+.secondary-btn{background:#ffffff12;border:1px solid #ffffff20}
+.login-error{color:#f87171;font-size:13px;min-height:20px;margin-bottom:8px}
+.chat-app{position:relative;z-index:1;width:90%;max-width:850px;height:88vh;background:#0f172add;backdrop-filter:blur(20px);border:1px solid #ffffff20;border-radius:24px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 40px #0009}
+.header{padding:18px 25px;background:#1e293b99;border-bottom:1px solid #ffffff15;display:flex;justify-content:space-between;align-items:center}
+.user-info{display:flex;align-items:center;gap:12px}
+.avatar{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#ec4899);display:flex;justify-content:center;align-items:center;font-weight:800;font-size:18px}
+.user-details h3{font-size:16px;font-weight:700}
+.status{font-size:12px;color:#10b981}
+.header-actions{display:flex;gap:10px}
+.icon-btn{background:#ffffff0d;border:1px solid #ffffff20;color:#94a3b8;width:40px;height:40px;border-radius:10px;cursor:pointer}
+.icon-btn:hover{background:#ffffff25;color:white}
+.admin-badge{background:linear-gradient(135deg,#f59e0b,#ef4444);color:white;font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px}
+.chat-body{flex:1;padding:25px 30px;overflow-y:auto;display:flex;flex-direction:column;gap:20px}
+.message{display:flex;gap:12px;max-width:80%}
+.message.user{align-self:flex-end;flex-direction:row-reverse}
+.msg-avatar{width:36px;height:36px;border-radius:10px;display:flex;justify-content:center;align-items:center;flex-shrink:0}
+.message.bot .msg-avatar{background:linear-gradient(135deg,#6366f1,#a855f7)}
+.message.user .msg-avatar{background:linear-gradient(135deg,#2563eb,#3b82f6)}
+.msg-content{background:#1e293bcc;border:1px solid #ffffff15;padding:14px 18px;border-radius:18px;font-size:15px;line-height:1.6;color:#e2e8f0;word-break:break-word;white-space:pre-wrap}
+.message.user .msg-content{background:#2563eb;color:white;border-top-right-radius:4px}
+.message.bot .msg-content{border-top-left-radius:4px}
+.chat-footer{padding:18px 25px;background:#1e293b99;border-top:1px solid #ffffff15;display:flex;gap:12px}
+.chat-input{flex:1;background:#0f172acc;border:1px solid #ffffff20;border-radius:14px;padding:14px 20px;color:white;font-size:15px;outline:none;min-width:0}
+.send-btn{background:linear-gradient(135deg,#2563eb,#7c3aed);border:0;color:white;width:50px;height:50px;border-radius:14px;cursor:pointer;font-size:18px}
+.typing-dots{display:flex;gap:5px;padding:8px 4px}
+.typing-dots span{width:8px;height:8px;background:#94a3b8;border-radius:50%;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.2;transform:scale(.5)}}
+@media(max-width:600px){.chat-app{width:96%;height:96vh}.header{padding:12px}.chat-body{padding:15px}.chat-footer{padding:12px}.message{max-width:95%}.login-card{padding:25px}}
+</style>
 </head>
 <body>
 
-    <div class="ambient-bg">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-    </div>
+<div class="ambient-bg">
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+</div>
 
-    <div id="loginOverlay">
-        <div class="login-card" id="loginCard">
-            <i class="fa-solid fa-robot logo-icon"></i>
-            <h2 id="loginTitle">LinuxBot Yapay Zekâ</h2>
-            <p id="loginSub">Devam etmek için adını gir kanka.</p>
-            
-            <div class="input-group">
-                <input type="text" id="usernameInput" placeholder="Adın..." autocomplete="off">
-            </div>
-            
-            <button class="login-btn" onclick="handleLoginStep()">Giriş Yap <i class="fa-solid fa-arrow-right"></i></button>
-        </div>
-    </div>
+<div id="loginOverlay">
+<div class="login-card">
+<i class="fa-solid fa-robot logo-icon"></i>
+<h2 id="loginTitle">LinuxBot Yapay Zekâ</h2>
+<p id="loginSub">Hesabına giriş yap veya yeni hesap oluştur.</p>
 
-    <div class="chat-app">
-        <div class="header">
-            <div class="user-info">
-                <div class="avatar" id="headerAvatar">A</div>
-                <div class="user-details">
-                    <h3 id="headerUserName">Kullanıcı <span id="adminBadgeSlot"></span></h3>
-                    <span class="status">Çevrimiçi | Gemini 2.5 Flash</span>
-                </div>
-            </div>
-            <div class="header-actions">
-                <button class="icon-btn active" id="ttsToggleBtn" title="Sesli Yanıt Okuma" onclick="toggleTTS()">
-                    <i class="fa-solid fa-volume-high"></i>
-                </button>
-                <button class="icon-btn" title="Sohbeti Temizle" onclick="clearChat()">
-                    <i class="fa-solid fa-trash"></i>
-                </button>
-            </div>
-        </div>
+<div class="input-group">
+<input id="usernameInput" type="text" placeholder="Kullanıcı adı" autocomplete="username">
+<input id="passwordInput" type="password" placeholder="Şifre" autocomplete="current-password">
+</div>
 
-        <div class="chat-body" id="chatBody"></div>
+<div class="login-error" id="loginError"></div>
 
-        <div class="chat-footer">
-            <input type="text" class="chat-input" id="chatInput" placeholder="Bir şeyler sor..." onkeydown="if(event.key==='Enter') sendMessage()">
-            <button class="send-btn" onclick="sendMessage()">
-                <i class="fa-solid fa-paper-plane"></i>
-            </button>
-        </div>
-    </div>
+<button class="login-btn" id="mainAuthBtn" onclick="authenticate()">Giriş Yap</button>
+<button class="login-btn secondary-btn" id="switchAuthBtn" onclick="toggleAuthMode()">Yeni Hesap Oluştur</button>
+</div>
+</div>
 
-    <script>
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+<div class="chat-app">
+<div class="header">
+<div class="user-info">
+<div class="avatar" id="headerAvatar">L</div>
+<div class="user-details">
+<h3><span id="headerUserName">LinuxBot</span> <span id="adminBadgeSlot"></span></h3>
+<span class="status">● Çevrimiçi | MTAL Yapay Zekâ</span>
+</div>
+</div>
+<div class="header-actions">
+<button class="icon-btn" title="Sohbeti temizle" onclick="clearChat()"><i class="fa-solid fa-trash"></i></button>
+<button class="icon-btn" title="Çıkış yap" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i></button>
+</div>
+</div>
 
-        function playSound(type) {
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
+<div class="chat-body" id="chatBody"></div>
 
-            if (type === 'pop') {
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(400, audioCtx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.1);
-                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.1);
-            } else if (type === 'bot') {
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(600, audioCtx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.15);
-                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.15);
-            }
-        }
+<div class="chat-footer">
+<input class="chat-input" id="chatInput" placeholder="Bir şeyler sor..." onkeydown="if(event.key==='Enter')sendMessage()">
+<button class="send-btn" onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+</div>
+</div>
 
-        let currentUser = "";
-        let isAdmin = false;
-        let isPassStep = false;
-        let ttsEnabled = true;
+<script>
+let isRegisterMode = false;
+let currentUser = null;
+let isAdmin = false;
+let busy = false;
 
-        function handleLoginStep() {
-            const input = document.getElementById('usernameInput');
-            const val = input.value.trim();
+function toggleAuthMode(){
+    isRegisterMode = !isRegisterMode;
+    document.getElementById('loginTitle').textContent =
+        isRegisterMode ? 'Yeni Hesap Oluştur' : 'LinuxBot Yapay Zekâ';
+    document.getElementById('loginSub').textContent =
+        isRegisterMode ? 'LinuxBot hesabını oluştur.' : 'Hesabına giriş yap.';
+    document.getElementById('mainAuthBtn').textContent =
+        isRegisterMode ? 'Kayıt Ol' : 'Giriş Yap';
+    document.getElementById('switchAuthBtn').textContent =
+        isRegisterMode ? 'Zaten hesabım var' : 'Yeni Hesap Oluştur';
+    document.getElementById('passwordInput').value = '';
+    document.getElementById('loginError').textContent = '';
+}
 
-            if (!val) {
-                shakeCard();
-                return;
-            }
+async function authenticate(){
+    const username = document.getElementById('usernameInput').value.trim();
+    const password = document.getElementById('passwordInput').value;
+    const errorBox = document.getElementById('loginError');
 
-            if (!isPassStep) {
-                if (val.toLowerCase() === 'admin') {
-                    isPassStep = true;
-                    document.getElementById('loginTitle').innerText = "Admin Girişi";
-                    document.getElementById('loginSub').innerText = "Lütfen yönetici şifresini girin:";
-                    input.value = "";
-                    input.placeholder = "Şifre...";
-                    input.type = "password";
-                    playSound('pop');
-                } else {
-                    currentUser = val;
-                    completeLogin();
-                }
-            } else {
-                if (val === '55963') {
-                    isAdmin = true;
-                    currentUser = "Ebubekir Kanka";
-                    completeLogin();
-                } else {
-                    shakeCard();
-                    input.value = "";
-                }
-            }
-        }
+    if(!username || !password){
+        errorBox.textContent = 'Kullanıcı adı ve şifre gerekli.';
+        return;
+    }
 
-        function shakeCard() {
-            const card = document.getElementById('loginCard');
-            card.classList.add('shake');
-            setTimeout(() => card.classList.remove('shake'), 400);
-        }
+    const endpoint = isRegisterMode ? '/register' : '/login';
 
-        function completeLogin() {
-            playSound('pop');
-            const overlay = document.getElementById('loginOverlay');
-            overlay.style.opacity = '0';
-            setTimeout(() => overlay.style.display = 'none', 500);
-
-            document.getElementById('headerUserName').childNodes[0].nodeValue = currentUser + " ";
-            document.getElementById('headerAvatar').innerText = currentUser.charAt(0).toUpperCase();
-
-            if (isAdmin) {
-                document.getElementById('adminBadgeSlot').innerHTML = '<span class="admin-badge">Admin 👑</span>';
-            }
-
-            const welcomeMsg = isAdmin 
-                ? "Hoş geldin Ebubekir Kanka! 👑 Yönetici modunda bağlandın. Tüm sistem senin emrinde!" 
-                : `Selam ${currentUser}! MTAL Yapay Zekâ Asistanına hoş geldin. Sana nasıl yardımcı olabilirim?`;
-
-            addMessage(welcomeMsg, 'bot');
-            if (ttsEnabled) speakText(welcomeMsg);
-        }
-
-        async function sendMessage() {
-            const input = document.getElementById('chatInput');
-            const text = input.value.trim();
-
-            if (!text) return;
-
-            playSound('pop');
-            addMessage(text, 'user');
-            input.value = '';
-
-            const typingId = addTypingIndicator();
-
-            try {
-                // DÜZELTME: Python tarafıyla tam uyumlu olması için JSON formatında gönderiyoruz
-                const response = await fetch('/chat', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({ message: text })
-                });
-
-                const data = await response.json();
-                removeMessage(typingId);
-
-                const reply = data.cevap || data.response || data.error || 'Bir yanıt alınamadı.';
-                playSound('bot');
-                addMessage(reply, 'bot');
-
-                if (ttsEnabled) speakText(reply);
-
-            } catch (err) {
-                removeMessage(typingId);
-                addMessage("Sunucuyla iletişim kurulurken bir hata oluştu!", 'bot');
-            }
-        }
-
-        function addMessage(text, sender) {
-            const chatBody = document.getElementById('chatBody');
-            const msgDiv = document.createElement('div');
-            const id = 'msg-' + Date.now();
-            msgDiv.id = id;
-            msgDiv.className = `message ${sender}`;
-
-            const iconClass = sender === 'bot' ? 'fa-solid fa-robot' : 'fa-solid fa-user';
-            const parsedText = sender === 'bot' ? marked.parse(text) : text;
-
-            msgDiv.innerHTML = `
-                <div class="msg-avatar"><i class="${iconClass}"></i></div>
-                <div class="msg-content">${parsedText}</div>
-            `;
-
-            chatBody.appendChild(msgDiv);
-            chatBody.scrollTop = chatBody.scrollHeight;
-            return id;
-        }
-
-        function addTypingIndicator() {
-            const chatBody = document.getElementById('chatBody');
-            const msgDiv = document.createElement('div');
-            const id = 'typing-' + Date.now();
-            msgDiv.id = id;
-            msgDiv.className = 'message bot';
-
-            msgDiv.innerHTML = `
-                <div class="msg-avatar"><i class="fa-solid fa-robot"></i></div>
-                <div class="msg-content">
-                    <div class="typing-dots"><span></span><span></span><span></span></div>
-                </div>
-            `;
-
-            chatBody.appendChild(msgDiv);
-            chatBody.scrollTop = chatBody.scrollHeight;
-            return id;
-        }
-
-        function removeMessage(id) {
-            const el = document.getElementById(id);
-            if (el) el.remove();
-        }
-
-        function clearChat() {
-            document.getElementById('chatBody').innerHTML = '';
-            playSound('pop');
-        }
-
-        function toggleTTS() {
-            ttsEnabled = !ttsEnabled;
-            document.getElementById('ttsToggleBtn').classList.toggle('active', ttsEnabled);
-            playSound('pop');
-            if (!ttsEnabled) window.speechSynthesis.cancel();
-        }
-
-        function speakText(text) {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const cleanText = text.replace(/<[^>]*>?/gm, '');
-                const utterance = new SpeechSynthesisUtterance(cleanText);
-                utterance.lang = 'tr-TR';
-                window.speechSynthesis.speak(utterance);
-            }
-        }
-
-        document.getElementById('usernameInput').addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') handleLoginStep();
+    try{
+        const response = await fetch(endpoint,{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({username,password})
         });
-    </script>
+
+        const data = await response.json();
+
+        if(!response.ok){
+            errorBox.textContent = data.error || 'İşlem başarısız.';
+            return;
+        }
+
+        await loadCurrentUser();
+    }catch(error){
+        errorBox.textContent = 'Sunucuya bağlanılamadı.';
+    }
+}
+
+async function loadCurrentUser(){
+    try{
+        const response = await fetch('/me');
+        if(!response.ok) return;
+
+        const data = await response.json();
+        currentUser = data.username;
+        isAdmin = Boolean(data.is_admin);
+
+        document.getElementById('headerUserName').textContent = currentUser;
+        document.getElementById('headerAvatar').textContent =
+            currentUser.charAt(0).toUpperCase();
+
+        document.getElementById('adminBadgeSlot').innerHTML =
+            isAdmin ? '<span class="admin-badge">ADMIN</span>' : '';
+
+        document.getElementById('loginOverlay').style.display = 'none';
+
+        document.getElementById('chatBody').innerHTML = '';
+        await loadHistory();
+
+        if(document.getElementById('chatBody').children.length === 0){
+            addMessage('Merhaba ' + currentUser + '! LinuxBot’a hoş geldin. Sana nasıl yardımcı olabilirim?','bot');
+        }
+    }catch(error){
+        console.error(error);
+    }
+}
+
+async function loadHistory(){
+    try{
+        const response = await fetch('/history');
+        if(!response.ok) return;
+
+        const data = await response.json();
+        const messages = data.messages || [];
+
+        messages.forEach(message=>{
+            addMessage(message.content, message.role === 'user' ? 'user' : 'bot');
+        });
+    }catch(error){
+        console.error('Geçmiş yüklenemedi:',error);
+    }
+}
+
+function addMessage(text,sender){
+    const chatBody = document.getElementById('chatBody');
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'message ' + sender;
+
+    const avatar = document.createElement('div');
+    avatar.className = 'msg-avatar';
+    const icon = document.createElement('i');
+    icon.className = sender === 'bot' ? 'fa-solid fa-robot' : 'fa-solid fa-user';
+    avatar.appendChild(icon);
+
+    const content = document.createElement('div');
+    content.className = 'msg-content';
+    content.textContent = String(text ?? '');
+
+    msgDiv.appendChild(avatar);
+    msgDiv.appendChild(content);
+    chatBody.appendChild(msgDiv);
+    chatBody.scrollTop = chatBody.scrollHeight;
+    return msgDiv;
+}
+
+function addTypingIndicator(){
+    const msg = addMessage('LinuxBot yazıyor...','bot');
+    return msg;
+}
+
+async function sendMessage(){
+    if(busy || !currentUser) return;
+
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if(!text) return;
+
+    busy = true;
+    input.value = '';
+    addMessage(text,'user');
+    const typing = addTypingIndicator();
+
+    try{
+        const response = await fetch('/chat',{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({message:text})
+        });
+
+        const data = await response.json();
+        typing.remove();
+
+        if(!response.ok){
+            addMessage(data.error || 'Bir hata oluştu.','bot');
+        }else{
+            addMessage(data.cevap || data.response || 'Yanıt alınamadı.','bot');
+        }
+    }catch(error){
+        typing.remove();
+        addMessage('Sunucuyla iletişim kurulamadı.','bot');
+    }finally{
+        busy = false;
+        input.focus();
+    }
+}
+
+async function clearChat(){
+    if(!confirm('Sohbet geçmişini tamamen temizlemek istiyor musun?')) return;
+
+    try{
+        const response = await fetch('/clear-history',{method:'POST'});
+        const data = await response.json();
+
+        if(!response.ok){
+            alert(data.error || 'Sohbet temizlenemedi.');
+            return;
+        }
+
+        document.getElementById('chatBody').innerHTML = '';
+        addMessage('Sohbet geçmişin temizlendi.','bot');
+    }catch(error){
+        alert('Sunucuya bağlanılamadı.');
+    }
+}
+
+async function logout(){
+    try{
+        await fetch('/logout',{method:'POST'});
+    }finally{
+        currentUser = null;
+        isAdmin = false;
+        document.getElementById('chatBody').innerHTML = '';
+        document.getElementById('loginOverlay').style.display = 'flex';
+        document.getElementById('usernameInput').value = '';
+        document.getElementById('passwordInput').value = '';
+        document.getElementById('loginError').textContent = '';
+    }
+}
+
+document.getElementById('passwordInput').addEventListener('keydown',event=>{
+    if(event.key === 'Enter') authenticate();
+});
+
+window.addEventListener('DOMContentLoaded',loadCurrentUser);
+</script>
 </body>
 </html>
