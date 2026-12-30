@@ -1,201 +1,923 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MTAL Yapay Zekâ - LinuxBot</title>
+<meta name="theme-color" content="#070a16">
+<title>LinuxBot — MTAL Yapay Zekâ</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;font-family:'Plus Jakarta Sans',sans-serif;
- background:#0b1020;color:#f4f6ff;min-height:100vh;
+:root{
+ --bg:#070a16;
+ --panel:rgba(13,19,37,.83);
+ --panel2:rgba(19,27,49,.88);
+ --line:rgba(150,170,255,.15);
+ --text:#f4f6ff;
+ --muted:#8d9abb;
+ --blue:#5e82ff;
+ --purple:#a05cff;
+ --cyan:#5bd9ef
 }
+*{box-sizing:border-box}
+html,body{
+ margin:0;
+ min-height:100%;
+ font-family:'DM Sans',sans-serif;
+ background:var(--bg);
+ color:var(--text)
+}
+body{height:100vh;overflow:hidden}
 button,input{font:inherit}
 button{cursor:pointer}
-.background{
- position:fixed;inset:0;z-index:-1;overflow:hidden;
- background:radial-gradient(circle at 15% 15%,#26366b 0,transparent 35%),
- radial-gradient(circle at 85% 85%,#351d5c 0,transparent 35%),#0b1020;
+
+.ambient{
+ position:fixed;
+ inset:0;
+ z-index:0;
+ overflow:hidden;
+ pointer-events:none;
+ background:
+ radial-gradient(ellipse at 10% 10%,rgba(53,86,210,.2),transparent 36%),
+ radial-gradient(ellipse at 90% 80%,rgba(135,55,205,.18),transparent 38%),
+ radial-gradient(ellipse at 55% 105%,rgba(35,157,190,.1),transparent 38%),#070a16
 }
-.app{max-width:1000px;margin:auto;height:100vh;display:flex;flex-direction:column;padding:18px}
-header{
- display:flex;align-items:center;justify-content:space-between;
- padding:15px 18px;background:#151d34;border:1px solid #293452;
- border-radius:16px;gap:12px;
+.ambient:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ opacity:.16;
+ background-image:
+ linear-gradient(rgba(142,160,255,.09) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(142,160,255,.09) 1px,transparent 1px);
+ background-size:48px 48px;
+ mask-image:linear-gradient(to bottom,black,transparent 90%)
 }
-.brand{display:flex;align-items:center;gap:12px}
+.orb{
+ position:absolute;
+ border-radius:50%;
+ filter:blur(2px);
+ opacity:.3;
+ animation:drift 18s ease-in-out infinite
+}
+.orb.a{
+ width:390px;
+ height:390px;
+ left:-160px;
+ top:10%;
+ background:radial-gradient(circle,rgba(75,104,255,.55),transparent 68%)
+}
+.orb.b{
+ width:450px;
+ height:450px;
+ right:-180px;
+ bottom:-170px;
+ background:radial-gradient(circle,rgba(166,77,255,.45),transparent 68%);
+ animation-delay:-8s
+}
+.orb.c{
+ width:260px;
+ height:260px;
+ left:48%;
+ top:-170px;
+ background:radial-gradient(circle,rgba(63,210,235,.25),transparent 70%);
+ animation-delay:-12s
+}
+@keyframes drift{
+ 0%,100%{transform:translate(0,0) scale(1)}
+ 50%{transform:translate(28px,-30px) scale(1.1)}
+}
+.layout{
+ position:relative;
+ z-index:1;
+ display:grid;
+ grid-template-columns:250px minmax(0,1fr);
+ gap:16px;
+ max-width:1500px;
+ height:100vh;
+ margin:auto;
+ padding:16px
+}
+.sidebar{
+ display:flex;
+ flex-direction:column;
+ min-height:0;
+ padding:18px 14px;
+ border:1px solid var(--line);
+ border-radius:23px;
+ background:rgba(10,15,31,.78);
+ backdrop-filter:blur(24px);
+ box-shadow:0 22px 65px rgba(0,0,0,.22)
+}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ padding:3px 5px 23px
+}
 .logo{
- width:42px;height:42px;border-radius:13px;
- display:grid;place-items:center;background:linear-gradient(135deg,#6578ff,#a34cff);
- font-size:20px;
+ width:43px;
+ height:43px;
+ display:grid;
+ place-items:center;
+ flex:none;
+ border-radius:14px;
+ color:white;
+ font-size:18px;
+ background:linear-gradient(135deg,#5687ff,#a05cff 70%,#55d6e9);
+ box-shadow:0 8px 24px rgba(100,105,255,.3);
+ position:relative
 }
-.brand h2{font-size:16px;margin:0}
-.brand small{color:#9ba9c9;font-size:11px}
-.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.header-actions button{
- border:1px solid #344365;background:#202b47;color:#fff;
- padding:9px 12px;border-radius:9px;font-size:12px;
+.logo:after{
+ content:"";
+ position:absolute;
+ inset:-4px;
+ border:1px solid rgba(147,161,255,.2);
+ border-radius:17px
 }
-#username{font-size:12px;color:#b9c6e8}
+.brand h1{
+ font:700 17px 'Space Grotesk',sans-serif;
+ margin:0;
+ letter-spacing:-.5px
+}
+.brand small{
+ display:block;
+ margin-top:3px;
+ color:#8390b4;
+ font-size:10px;
+ letter-spacing:.5px
+}
+.new-chat{
+ width:100%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ padding:12px;
+ border:0;
+ border-radius:12px;
+ color:white;
+ font-size:12px;
+ font-weight:700;
+ background:linear-gradient(110deg,#367ef0,#655ef0 58%,#9859e7);
+ box-shadow:0 8px 22px rgba(78,101,239,.23);
+ transition:.2s
+}
+.new-chat:hover{
+ transform:translateY(-2px);
+ filter:brightness(1.1)
+}
+.side-label{
+ margin:25px 9px 10px;
+ color:#69789f;
+ font-size:9px;
+ font-weight:700;
+ letter-spacing:1.7px;
+ text-transform:uppercase
+}
+.nav-item{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:11px 12px;
+ margin:3px 0;
+ border:1px solid transparent;
+ border-radius:11px;
+ color:#a5b0d0;
+ font-size:12px;
+ text-decoration:none
+}
+.nav-item.active{
+ border-color:rgba(114,143,255,.18);
+ background:linear-gradient(100deg,rgba(61,110,231,.25),rgba(112,78,200,.12));
+ color:#fff
+}
+.nav-item i{
+ width:17px;
+ text-align:center;
+ color:#8497d3
+}
+.nav-item.active i{color:#8eb8ff}
+.side-spacer{flex:1}
+.side-card{
+ padding:14px;
+ border:1px solid rgba(138,156,255,.14);
+ border-radius:15px;
+ background:linear-gradient(145deg,rgba(45,60,107,.28),rgba(28,25,67,.24))
+}
+.side-card .card-icon{
+ width:32px;
+ height:32px;
+ display:grid;
+ place-items:center;
+ border-radius:10px;
+ background:rgba(100,128,255,.17);
+ color:#9db5ff;
+ margin-bottom:10px
+}
+.side-card strong{display:block;font-size:11px}
+.side-card p{
+ font-size:10px;
+ line-height:1.55;
+ color:#8794b7;
+ margin:5px 0 0
+}
+.account{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ margin-top:15px;
+ padding:12px 5px 0;
+ border-top:1px solid rgba(150,170,255,.1)
+}
+.account-avatar{
+ width:33px;
+ height:33px;
+ display:grid;
+ place-items:center;
+ border-radius:11px;
+ background:linear-gradient(135deg,#3d78c8,#8057b8);
+ font-size:12px
+}
+.account-info{min-width:0;flex:1}
+.account-info strong{
+ display:block;
+ max-width:125px;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+ font-size:11px
+}
+.account-info small{color:#7e8bad;font-size:9px}
+.logout{
+ width:32px;
+ height:32px;
+ border:1px solid var(--line);
+ border-radius:10px;
+ background:rgba(38,48,78,.5);
+ color:#aeb9d8
+}
+.main{
+ display:flex;
+ flex-direction:column;
+ min-width:0;
+ min-height:0
+}
+.topbar{
+ height:66px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ padding:0 20px;
+ border:1px solid var(--line);
+ border-radius:19px;
+ background:rgba(13,19,37,.72);
+ backdrop-filter:blur(22px)
+}
+.page-title{display:flex;align-items:center;gap:11px}
+.page-title .mini-icon{
+ width:34px;
+ height:34px;
+ display:grid;
+ place-items:center;
+ border-radius:11px;
+ background:rgba(95,125,255,.14);
+ color:#9cb0ff
+}
+.page-title strong{
+ display:block;
+ font:600 13px 'Space Grotesk',sans-serif
+}
+.page-title small{
+ display:block;
+ margin-top:3px;
+ color:#8190b4;
+ font-size:10px
+}
+.top-right{display:flex;align-items:center;gap:10px}
+.online{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ color:#80ddb9;
+ font-size:10px
+}
+.online:before{
+ content:"";
+ width:6px;
+ height:6px;
+ border-radius:50%;
+ background:#5de0ac;
+ box-shadow:0 0 10px #5de0ac
+}
+.top-pill{
+ padding:8px 11px;
+ border:1px solid rgba(139,156,255,.15);
+ border-radius:10px;
+ background:rgba(45,56,94,.42);
+ color:#b9c5e8;
+ font-size:10px
+}
+.chat-shell{
+ display:flex;
+ flex:1;
+ flex-direction:column;
+ min-height:0;
+ margin-top:15px;
+ padding:20px;
+ border:1px solid var(--line);
+ border-radius:23px;
+ background:linear-gradient(145deg,rgba(14,20,39,.78),rgba(10,15,30,.8));
+ backdrop-filter:blur(22px);
+ box-shadow:0 22px 65px rgba(0,0,0,.2)
+}
 .chat{
- flex:1;overflow-y:auto;margin:15px 0;padding:18px;
- background:rgba(18,26,47,.88);border:1px solid #293452;
- border-radius:16px;
+ flex:1;
+ min-height:0;
+ overflow-y:auto;
+ padding:10px clamp(4px,3vw,38px);
+ scrollbar-width:thin;
+ scrollbar-color:#34436d transparent
 }
-.welcome{text-align:center;padding:55px 10px;color:#aebbe0}
-.welcome i{font-size:42px;color:#8290ff;margin-bottom:15px}
-.welcome h2{color:#fff}
-.message{display:flex;margin:13px 0;gap:10px;align-items:flex-start}
+.welcome{
+ max-width:720px;
+ margin:5vh auto 0;
+ text-align:center;
+ animation:rise .65s ease both
+}
+.hero-orb{
+ width:82px;
+ height:82px;
+ margin:0 auto 22px;
+ display:grid;
+ place-items:center;
+ border-radius:27px;
+ color:white;
+ font-size:30px;
+ background:radial-gradient(circle at 35% 25%,rgba(112,226,255,.8),rgba(90,110,255,.6) 42%,rgba(143,74,255,.55) 72%);
+ border:1px solid rgba(170,185,255,.4);
+ box-shadow:0 0 30px rgba(89,126,255,.35),inset 0 0 25px rgba(255,255,255,.14);
+ animation:glow 4s ease-in-out infinite
+}
+@keyframes glow{
+ 50%{box-shadow:0 0 48px rgba(118,99,255,.5),inset 0 0 25px rgba(255,255,255,.18)}
+}
+.welcome h2{
+ font:600 clamp(24px,3vw,35px) 'Space Grotesk',sans-serif;
+ letter-spacing:-1.1px;
+ margin:0 0 9px
+}
+.welcome p{
+ max-width:490px;
+ margin:0 auto;
+ color:#8e9abb;
+ font-size:13px;
+ line-height:1.7
+}
+.suggestions{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+ max-width:610px;
+ margin:29px auto 0;
+ text-align:left
+}
+.suggestion{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ min-width:0;
+ padding:13px;
+ border:1px solid rgba(145,162,255,.14);
+ border-radius:14px;
+ background:rgba(28,38,68,.55);
+ color:#dce3ff;
+ text-align:left;
+ transition:.2s
+}
+.suggestion:hover{
+ transform:translateY(-2px);
+ border-color:rgba(133,154,255,.42);
+ background:rgba(48,60,105,.6)
+}
+.suggestion i{
+ width:34px;
+ height:34px;
+ display:grid;
+ place-items:center;
+ flex:none;
+ border-radius:11px;
+ background:rgba(104,128,255,.17);
+ color:#a7b8ff
+}
+.suggestion strong{display:block;font-size:11px}
+.suggestion small{
+ display:block;
+ margin-top:3px;
+ color:#8592b4;
+ font-size:9px;
+ line-height:1.4
+}
+.message{
+ display:flex;
+ align-items:flex-start;
+ gap:11px;
+ margin:16px 0;
+ animation:rise .22s ease both
+}
 .message.user{justify-content:flex-end}
 .avatar{
- width:32px;height:32px;flex-shrink:0;border-radius:10px;
- display:grid;place-items:center;background:#344475;color:white;
+ width:34px;
+ height:34px;
+ flex:none;
+ display:grid;
+ place-items:center;
+ border:1px solid rgba(143,158,255,.2);
+ border-radius:12px;
+ background:linear-gradient(145deg,#354477,#5b4d9b);
+ color:white;
+ font-size:13px
 }
 .bubble{
- max-width:78%;padding:12px 15px;border-radius:13px;
- background:#202c49;color:#eef2ff;font-size:14px;
- line-height:1.6;overflow-wrap:anywhere;
+ max-width:min(78%,720px);
+ padding:13px 17px;
+ border:1px solid rgba(152,168,255,.12);
+ border-radius:5px 17px 17px 17px;
+ background:rgba(36,46,76,.82);
+ color:#edf0ff;
+ font-size:13px;
+ line-height:1.75;
+ overflow-wrap:anywhere
 }
-.user .bubble{background:#4d5ed1}
+.user .bubble{
+ border-color:rgba(141,151,255,.22);
+ border-radius:17px 5px 17px 17px;
+ background:linear-gradient(135deg,#5369db,#7953bd);
+ color:white
+}
 .bubble img{
- display:block;max-width:100%;max-height:320px;
- object-fit:contain;border-radius:10px;margin-top:8px;
+ display:block;
+ max-width:100%;
+ max-height:330px;
+ object-fit:contain;
+ border-radius:12px;
+ margin-top:9px
 }
+.typing{padding:10px 5px;color:#aab5d7;font-size:11px}
+ .composer-wrap{padding-top:14px}
+.voice-status{
+ min-height:17px;
+ padding:0 7px 8px;
+ color:#8190b4;
+ font-size:10px
+}
+.voice-status.error{color:#ff91a6}
+
 .composer{
- background:#151d34;border:1px solid #293452;
- border-radius:16px;padding:12px;
+ display:flex;
+ align-items:center;
+ gap:9px;
+ padding:9px;
+ border:1px solid rgba(151,166,255,.2);
+ border-radius:17px;
+ background:rgba(20,28,51,.9);
+ box-shadow:0 12px 35px rgba(0,0,0,.17);
+ transition:.2s
 }
-.preview-area{display:none;padding:5px 8px 12px}
-.preview-wrap{position:relative;display:inline-block}
-.preview-wrap img{
- width:100px;height:100px;object-fit:cover;border-radius:12px;
- border:1px solid #5366a2;
-}
-.remove-image{
- position:absolute;top:-8px;right:-8px;width:25px;height:25px;
- border:0;border-radius:50%;background:#e34c63;color:white;
-}
-.input-row{display:flex;align-items:center;gap:9px}
-.input-row input{
- flex:1;min-width:0;background:#202b47;color:white;
- border:1px solid #344365;border-radius:11px;padding:13px;
- outline:none;
+.composer:focus-within{
+ border-color:rgba(125,142,255,.52);
+ box-shadow:0 0 0 4px rgba(104,119,255,.07)
 }
 .action-btn{
- width:44px;height:44px;border:0;border-radius:11px;
- background:#273657;color:#fff;font-size:17px;
+ width:43px;
+ height:43px;
+ flex:none;
+ border:1px solid rgba(151,166,255,.15);
+ border-radius:13px;
+ background:rgba(42,53,87,.72);
+ color:#b9c5ed;
+ font-size:15px;
+ transition:.2s
 }
-.send-btn{background:linear-gradient(135deg,#6578ff,#9257ec)}
-.action-btn:disabled{opacity:.5;cursor:not-allowed}
-.footer{text-align:center;color:#7180a5;font-size:10px;padding:10px}
-.typing{color:#9ba9c9;font-size:13px;padding:8px}
+.action-btn:hover{
+ transform:translateY(-2px);
+ background:rgba(75,88,151,.55);
+ color:white
+}
+#messageInput{
+ flex:1;
+ min-width:0;
+ padding:12px 7px;
+ border:0;
+ outline:0;
+ background:transparent;
+ color:#f5f6ff;
+ font-size:13px
+}
+#messageInput::placeholder{color:#7885a9}
+.send-btn{
+ border:0;
+ background:linear-gradient(135deg,#637aff,#9a5ce9);
+ color:white;
+ box-shadow:0 7px 20px rgba(113,101,255,.25)
+}
+.voice-btn.listening{
+ color:#fff;
+ border-color:rgba(255,104,140,.6);
+ background:linear-gradient(135deg,#e14c79,#9b4caa);
+ box-shadow:0 0 0 5px rgba(225,76,121,.1);
+ animation:pulse 1.2s infinite
+}
+@keyframes pulse{
+ 50%{box-shadow:0 0 0 9px rgba(225,76,121,.04)}
+}
+.action-btn:disabled{opacity:.45;cursor:not-allowed}
+
+.preview-area{display:none;padding:4px 8px 12px}
+.preview-wrap{position:relative;display:inline-block}
+.preview-wrap img{
+ width:88px;height:88px;
+ object-fit:cover;
+ border-radius:13px;
+ border:1px solid rgba(143,158,255,.4)
+}
+.remove-image{
+ position:absolute;
+ top:-8px;right:-8px;
+ width:24px;height:24px;
+ border:0;border-radius:50%;
+ background:#e04e70;color:white
+}
+.footer{
+ text-align:center;
+ padding:9px 5px 0;
+ color:#637091;
+ font-size:9px;
+ letter-spacing:1px
+}
 #authScreen{
- position:fixed;inset:0;z-index:5;display:flex;
- align-items:center;justify-content:center;padding:20px;
- background:rgba(5,9,20,.94);
+ position:fixed;
+ inset:0;
+ z-index:5;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:rgba(4,7,17,.78);
+ backdrop-filter:blur(25px)
 }
 .auth-box{
- width:100%;max-width:380px;background:#151d34;
- border:1px solid #344365;border-radius:18px;padding:28px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ width:min(850px,96vw);
+ min-height:490px;
+ overflow:hidden;
+ border:1px solid rgba(162,174,255,.23);
+ border-radius:27px;
+ background:rgba(14,19,39,.96);
+ box-shadow:0 35px 110px rgba(0,0,0,.5),0 0 65px rgba(103,111,255,.12);
+ animation:authIn .55s ease both
 }
-.auth-box h2{text-align:center;margin-top:0}
-.auth-box p{text-align:center;color:#9ba9c9;font-size:13px}
-.auth-box input{
- width:100%;padding:13px;margin:8px 0;
- border-radius:10px;border:1px solid #344365;
- background:#202b47;color:white;outline:none;
+.auth-art{
+ position:relative;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ overflow:hidden;
+ padding:35px;
+ background:radial-gradient(ellipse at 50% 35%,rgba(167,83,255,.52),transparent 45%),linear-gradient(145deg,#21105b,#351179 48%,#111b50)
 }
-.auth-box button{
- width:100%;padding:13px;margin-top:10px;
- border:0;border-radius:10px;color:white;
- background:linear-gradient(135deg,#6578ff,#9257ec);
+.auth-art:before,.auth-art:after{
+ content:"";
+ position:absolute;
+ border:1px solid rgba(210,181,255,.22);
+ transform:rotate(-25deg);
+ border-radius:35px
 }
-.auth-box .switch{
- background:transparent;border:1px solid #344365;
+.auth-art:before{
+ width:300px;height:300px;
+ left:-100px;bottom:-120px
 }
-#error{color:#ff8798;font-size:12px;text-align:center;min-height:18px}
+.auth-art:after{
+ width:240px;height:240px;
+ right:-100px;top:-80px
+}
+.art-logo{
+ position:relative;
+ z-index:1;
+ width:62px;height:62px;
+ display:grid;
+ place-items:center;
+ border:1px solid rgba(255,255,255,.25);
+ border-radius:20px;
+ background:rgba(255,255,255,.1);
+ box-shadow:0 0 40px rgba(188,107,255,.35);
+ font-size:26px
+}
+.art-copy{position:relative;z-index:1}
+.art-copy h3{
+ font:600 30px 'Space Grotesk',sans-serif;
+ line-height:1.16;
+ margin:0 0 12px
+}
+.art-copy p{
+ max-width:280px;
+ color:#d4c9f4;
+ font-size:12px;
+ line-height:1.7;
+ margin:0
+}
+.art-foot{
+ position:relative;
+ z-index:1;
+ color:#c5b4ec;
+ font-size:9px;
+ letter-spacing:1.5px
+}
+.auth-form{
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ padding:42px
+}
+.auth-kicker{
+ color:#a58bff;
+ font-size:9px;
+ font-weight:700;
+ letter-spacing:2px;
+ text-transform:uppercase
+}
+.auth-form h2{
+ font:700 29px 'Space Grotesk',sans-serif;
+ margin:10px 0 7px
+}
+.auth-form>p{
+ font-size:12px;
+ color:#8995b7;
+ margin:0 0 26px
+}
+.auth-field{position:relative;margin:10px 0}
+.auth-field i{
+ position:absolute;
+ left:14px;top:50%;
+ transform:translateY(-50%);
+ color:#8795c0;
+ font-size:13px
+}
+.auth-field input{
+ width:100%;
+ padding:14px 14px 14px 42px;
+ border:1px solid rgba(151,166,255,.17);
+ border-radius:12px;
+ background:rgba(7,12,27,.68);
+ color:white;
+ outline:0;
+ transition:.2s
+}
+.auth-field input:focus{
+ border-color:#7889ff;
+ box-shadow:0 0 0 4px rgba(111,127,255,.1)
+}
+.auth-field input::placeholder{color:#7380a2}
+#authButton{
+ width:100%;
+ padding:14px;
+ margin-top:12px;
+ border:0;
+ border-radius:12px;
+ color:white;
+ font-weight:700;
+ background:linear-gradient(110deg,#627aff,#965be8);
+ box-shadow:0 9px 24px rgba(109,103,255,.23);
+ transition:.2s
+}
+#authButton:hover{
+ transform:translateY(-2px);
+ filter:brightness(1.1)
+}
+#switchButton{
+ width:100%;
+ padding:12px;
+ margin-top:9px;
+ border:1px solid rgba(151,166,255,.17);
+ border-radius:12px;
+ background:rgba(255,255,255,.025);
+ color:#b8c2e4;
+ font-size:11px
+}
+#error{
+ color:#ff91a6;
+ font-size:11px;
+ text-align:center;
+ min-height:18px;
+ margin-top:9px
+}
+.auth-safe{
+ margin-top:22px;
+ text-align:center;
+ color:#647092;
+ font-size:9px
+}
+@keyframes rise{
+ from{opacity:0;transform:translateY(9px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes authIn{
+ from{opacity:0;transform:translateY(18px) scale(.98)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(max-width:850px){
+ .layout{grid-template-columns:74px minmax(0,1fr);padding:10px;gap:10px}
+ .sidebar{align-items:center;padding:13px 8px}
+ .brand{padding:3px 0 20px}
+ .brand>div:last-child,.new-chat span,.side-label,.nav-item span,.side-card,.account-info,.logout{display:none}
+ .new-chat{width:44px;height:44px;padding:0}
+ .nav-item{width:44px;height:43px;justify-content:center;padding:0}
+ .nav-item i{font-size:15px}
+ .account{margin-top:auto}
+ .account-avatar{width:38px;height:38px}
+ .auth-box{grid-template-columns:.8fr 1fr}
+ .auth-art{padding:25px}
+ .auth-form{padding:30px}
+}
 @media(max-width:600px){
- .app{padding:8px}
- header{padding:11px}
- .brand h2{font-size:13px}
- .header-actions button{padding:8px;font-size:10px}
- .chat{padding:10px}
- .bubble{max-width:88%;font-size:13px}
- .input-row{gap:6px}
- .action-btn{width:40px;height:42px}
+ body{height:100dvh}
+ .layout{grid-template-columns:1fr;padding:8px}
+ .sidebar{display:none}
+ .topbar{height:56px;padding:0 13px;border-radius:15px}
+ .chat-shell{margin-top:9px;padding:10px;border-radius:17px}
+ .chat{padding:8px 3px}
+ .welcome{margin-top:6vh}
+ .suggestions{grid-template-columns:1fr;margin-top:20px;gap:7px}
+ .suggestion{padding:10px}
+ .suggestion:nth-child(n+3){display:none}
+ .bubble{max-width:88%;font-size:12px;padding:11px 13px}
+ .composer{gap:5px;padding:7px}
+ .action-btn{width:38px;height:40px;border-radius:11px}
+ #messageInput{font-size:12px;padding:10px 4px}
+ .top-pill{display:none}
+ .auth-box{display:block;width:min(430px,96vw);min-height:0}
+ .auth-art{display:none}
+ .auth-form{padding:35px 25px}
+ .auth-form h2{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  scroll-behavior:auto!important
+ }
 }
 </style>
 </head>
-
 <body>
-<div class="background"></div>
+<div class="ambient">
+ <div class="orb a"></div>
+ <div class="orb b"></div>
+ <div class="orb c"></div>
+</div>
 
 <div id="authScreen">
  <div class="auth-box">
-  <div class="logo" style="margin:auto"><i class="fa-solid fa-robot"></i></div>
-  <h2>LinuxBot</h2>
-  <p>MTAL Yapay Zekâ Asistanı</p>
-  <input id="authUsername" placeholder="Kullanıcı adı" autocomplete="username">
-  <input id="authPassword" type="password" placeholder="Şifre" autocomplete="current-password">
-  <div id="error"></div>
-  <button id="authButton" onclick="authenticate()">Giriş Yap</button>
-  <button class="switch" onclick="toggleAuthMode()" id="switchButton">Hesap oluştur</button>
+  <div class="auth-art">
+   <div class="art-logo"><i class="fa-solid fa-microchip"></i></div>
+   <div class="art-copy">
+    <h3>Think beyond.<br>Build the future.</h3>
+    <p>MTAL Yapay Zekâ platformuna hoş geldin. Fikirlerini keşfet, sorularını sor, üretmeye başla.</p>
+   </div>
+   <div class="art-foot">LINUXBOT AI · MTAL</div>
+  </div>
+  <div class="auth-form">
+   <div class="auth-kicker">Güvenli kullanıcı erişimi</div>
+   <h2 id="authHeading">Tekrar hoş geldin.</h2>
+   <p>LinuxBot hesabına giriş yap ve devam et.</p>
+   <div class="auth-field">
+    <i class="fa-regular fa-user"></i>
+    <input id="authUsername" placeholder="Kullanıcı adı" autocomplete="username">
+   </div>
+   <div class="auth-field">
+    <i class="fa-solid fa-lock"></i>
+    <input id="authPassword" type="password" placeholder="Şifre" autocomplete="current-password">
+   </div>
+   <div id="error"></div>
+   <button id="authButton" onclick="authenticate()">Giriş Yap</button>
+   <button id="switchButton" onclick="toggleAuthMode()">Yeni misin? Hesap oluştur</button>
+   <div class="auth-safe"><i class="fa-solid fa-shield-halved"></i> Güvenli oturum bağlantısı</div>
+  </div>
  </div>
 </div>
-
-<div class="app">
- <header>
+<div class="layout">
+ <aside class="sidebar">
   <div class="brand">
    <div class="logo"><i class="fa-solid fa-robot"></i></div>
-   <div>
-    <h2>MTAL Yapay Zekâ</h2>
-    <small>LinuxBot Asistanı</small>
-   </div>
+   <div><h1>LinuxBot</h1><small>MTAL AI WORKSPACE</small></div>
   </div>
-  <div class="header-actions">
-   <span id="username"></span>
-   <button onclick="clearChat()"><i class="fa-solid fa-trash"></i></button>
-   <button onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i></button>
-  </div>
- </header>
 
- <main class="chat" id="chat">
-  <div class="welcome" id="welcome">
-   <i class="fa-solid fa-robot"></i>
-   <h2>Merhaba!</h2>
-   <p>Ben LinuxBot. Sana nasıl yardımcı olabilirim?</p>
+  <button class="new-chat" onclick="clearChat()">
+   <i class="fa-solid fa-plus"></i><span>Yeni sohbet</span>
+  </button>
+
+  <div class="side-label">ÇALIŞMA ALANI</div>
+  <div class="nav-item active"><i class="fa-regular fa-comments"></i><span>Sohbet</span></div>
+  <div class="nav-item"><i class="fa-regular fa-image"></i><span>Görsel analiz</span></div>
+  <div class="nav-item"><i class="fa-solid fa-microphone"></i><span>Sesli komut</span></div>
+
+  <div class="side-spacer"></div>
+
+  <div class="side-card">
+   <div class="card-icon"><i class="fa-solid fa-sparkles"></i></div>
+   <strong>LinuxBot hazır</strong>
+   <p>Metin, görsel ve sesli komut desteğiyle çalışmaya devam et.</p>
   </div>
+
+  <div class="account">
+   <div class="account-avatar"><i class="fa-solid fa-user"></i></div>
+   <div class="account-info">
+    <strong id="sideUsername">Kullanıcı</strong>
+    <small>Ücretsiz hesap</small>
+   </div>
+   <button class="logout" onclick="logout()" title="Çıkış yap">
+    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+   </button>
+  </div>
+ </aside>
+
+ <main class="main">
+  <header class="topbar">
+   <div class="page-title">
+    <div class="mini-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+    <div>
+     <strong>AI Workspace</strong>
+     <small>LinuxBot asistan alanı</small>
+    </div>
+   </div>
+   <div class="top-right">
+    <div class="online">Sistem çevrimiçi</div>
+    <div class="top-pill"><i class="fa-solid fa-bolt"></i> AI Assistant</div>
+   </div>
+  </header>
+
+  <section class="chat-shell">
+   <main class="chat" id="chat">
+    <div class="welcome" id="welcome">
+     <div class="hero-orb"><i class="fa-solid fa-atom"></i></div>
+     <h2>Merhaba! Bugün ne yapıyoruz?</h2>
+     <p>Ben LinuxBot. Kodlama, teknoloji, okul ve merak ettiğin konularda sana yardımcı olmaya hazırım.</p>
+
+     <div class="suggestions">
+      <button class="suggestion" onclick="usePrompt('C# programlamayı örneklerle açıkla.')">
+       <i class="fa-solid fa-code"></i>
+       <span><strong>Kodlama desteği</strong><small>Birlikte kod yazalım ve hataları çözelim.</small></span>
+      </button>
+      <button class="suggestion" onclick="usePrompt('Yüklediğim görseli inceleyip açıklar mısın?')">
+       <i class="fa-regular fa-image"></i>
+       <span><strong>Görsel analizi</strong><small>Bir resim yükle ve hakkında soru sor.</small></span>
+      </button>
+      <button class="suggestion" onclick="usePrompt('Bugün çalışmam için kısa bir çalışma planı hazırla.')">
+       <i class="fa-solid fa-graduation-cap"></i>
+       <span><strong>Ders desteği</strong><small>Konuları öğren ve tekrar et.</small></span>
+      </button>
+      <button class="suggestion" onclick="toggleVoice()">
+       <i class="fa-solid fa-microphone"></i>
+       <span><strong>Sesli komut</strong><small>Konuş, LinuxBot söylediklerini yazıya çevirsin.</small></span>
+      </button>
+     </div>
+    </div>
+   </main>
+
+   <div class="composer-wrap">
+    <div class="voice-status" id="voiceStatus">Sesli komut hazır. Mikrofon düğmesine basarak konuşabilirsin.</div>
+    <section class="composer">
+     <div class="preview-area" id="previewArea">
+      <div class="preview-wrap">
+       <img id="previewImage" alt="Seçilen resim">
+       <button class="remove-image" onclick="removeImage()">
+        <i class="fa-solid fa-xmark"></i>
+       </button>
+      </div>
+     </div>
+
+     <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" hidden>
+     <button class="action-btn" onclick="document.getElementById('imageInput').click()" title="Resim ekle">
+      <i class="fa-regular fa-image"></i>
+     </button>
+     <input id="messageInput" placeholder="LinuxBot'a mesaj yaz veya mikrofonla konuş..." autocomplete="off">
+     <button class="action-btn voice-btn" id="voiceButton" onclick="toggleVoice()" title="Sesli komut">
+      <i class="fa-solid fa-microphone"></i>
+     </button>
+     <button class="action-btn send-btn" id="sendButton" onclick="sendMessage()" title="Gönder">
+      <i class="fa-solid fa-arrow-up"></i>
+     </button>
+    </section>
+   </div>
+   <div class="footer">LINUXBOT AI · MTAL YAPAY ZEKÂ</div>
+  </section>
  </main>
-
- <section class="composer">
-  <div class="preview-area" id="previewArea">
-   <div class="preview-wrap">
-    <img id="previewImage" alt="Seçilen resim">
-    <button class="remove-image" onclick="removeImage()" title="Resmi kaldır">
-     <i class="fa-solid fa-xmark"></i>
-    </button>
-   </div>
-  </div>
-
-  <div class="input-row">
-   <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" hidden>
-   <button class="action-btn" onclick="document.getElementById('imageInput').click()" title="Resim ekle">
-    <i class="fa-solid fa-image"></i>
-   </button>
-   <input id="messageInput" placeholder="LinuxBot'a mesaj yaz..." autocomplete="off">
-   <button class="action-btn send-btn" id="sendButton" onclick="sendMessage()" title="Gönder">
-    <i class="fa-solid fa-paper-plane"></i>
-   </button>
-  </div>
- </section>
-
- <div class="footer">LinuxBot • MTAL Yapay Zekâ</div>
 </div>
 
 <script>
@@ -206,10 +928,19 @@ let sending = false;
 
 function toggleAuthMode(){
  registerMode = !registerMode;
+
  document.getElementById("authButton").textContent =
   registerMode ? "Hesap Oluştur" : "Giriş Yap";
+
  document.getElementById("switchButton").textContent =
   registerMode ? "Giriş ekranına dön" : "Hesap oluştur";
+
+ document.getElementById("authHeading").textContent =
+  registerMode ? "Hesabını oluştur." : "Tekrar hoş geldin.";
+
+ document.querySelector(".auth-form > p").textContent =
+  registerMode ? "LinuxBot'a katıl ve hemen başla." : "LinuxBot hesabına giriş yap ve devam et.";
+
  document.getElementById("error").textContent = "";
 }
 
@@ -229,6 +960,7 @@ async function authenticate(){
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({username,password})
   });
+
   const data = await response.json();
 
   if(!response.ok){
@@ -246,10 +978,12 @@ async function loadCurrentUser(){
  try{
   const response = await fetch("/me");
   if(!response.ok) return;
-  const data = await response.json();
 
-  if(data.user){
-   document.getElementById("username").textContent = data.user.username || "";
+  const data = await response.json();
+  const username = data.user?.username || data.username;
+
+  if(username){
+   document.getElementById("sideUsername").textContent = username;
    document.getElementById("authScreen").style.display = "none";
    await loadHistory();
   }
@@ -262,8 +996,8 @@ async function loadHistory(){
  try{
   const response = await fetch("/history");
   if(!response.ok) return;
-  const data = await response.json();
 
+  const data = await response.json();
   const chat = document.getElementById("chat");
   chat.innerHTML = "";
 
@@ -275,6 +1009,7 @@ async function loadHistory(){
   data.messages.forEach(msg=>{
    addMessage(msg.content || "",msg.role,msg.image_url || null);
   });
+
   chat.scrollTop = chat.scrollHeight;
  }catch(e){
   console.error(e);
@@ -285,7 +1020,7 @@ function showWelcome(){
  const chat = document.getElementById("chat");
  chat.innerHTML = `
   <div class="welcome" id="welcome">
-   <i class="fa-solid fa-robot"></i>
+   <div class="hero-orb"><i class="fa-solid fa-atom"></i></div>
    <h2>Merhaba!</h2>
    <p>Ben LinuxBot. Sana nasıl yardımcı olabilirim?</p>
   </div>`;
@@ -348,6 +1083,7 @@ document.getElementById("imageInput").addEventListener("change",function(){
  if(!file) return;
 
  const allowed = ["image/jpeg","image/png","image/webp"];
+
  if(!allowed.includes(file.type)){
   alert("Lütfen JPG, PNG veya WEBP formatında resim seç.");
   this.value = "";
@@ -363,6 +1099,7 @@ document.getElementById("imageInput").addEventListener("change",function(){
  removeImage();
  selectedImage = file;
  previewUrl = URL.createObjectURL(file);
+
  document.getElementById("previewImage").src = previewUrl;
  document.getElementById("previewArea").style.display = "block";
 });
@@ -395,7 +1132,6 @@ async function sendMessage(){
 
  addMessage(text,"user",localPreview);
  input.value = "";
-
  addTypingIndicator();
 
  try{
@@ -443,6 +1179,7 @@ async function clearChat(){
 
  try{
   const response = await fetch("/clear-history",{method:"POST"});
+
   if(response.ok){
    document.getElementById("chat").innerHTML = "";
    showWelcome();
@@ -468,6 +1205,105 @@ document.getElementById("messageInput").addEventListener("keydown",function(e){
   sendMessage();
  }
 });
+
+// Türkçe sesli komut
+let recognition = null;
+let listening = false;
+
+function toggleVoice(){
+ const SpeechRecognition =
+  window.SpeechRecognition || window.webkitSpeechRecognition;
+
+ if(!SpeechRecognition){
+  setVoiceStatus("Bu tarayıcı sesli komutu desteklemiyor. Chrome kullanabilirsin.",true);
+  return;
+ }
+
+ if(listening){
+  recognition.stop();
+  return;
+ }
+
+ recognition = new SpeechRecognition();
+ recognition.lang = "tr-TR";
+ recognition.continuous = false;
+ recognition.interimResults = true;
+
+ let finalTranscript = "";
+ const input = document.getElementById("messageInput");
+
+ recognition.onstart = () => {
+  listening = true;
+  document.getElementById("voiceButton").classList.add("listening");
+  document.getElementById("voiceButton").innerHTML = '<i class="fa-solid fa-stop"></i>';
+  document.getElementById("voiceButton").title = "Dinlemeyi durdur";
+  setVoiceStatus("Seni dinliyorum… konuşabilirsin.");
+ };
+
+ recognition.onresult = (event) => {
+  let interimTranscript = "";
+
+  for(let i = event.resultIndex; i < event.results.length; i++){
+   const part = event.results[i][0].transcript;
+
+   if(event.results[i].isFinal){
+    finalTranscript += part + " ";
+   }else{
+    interimTranscript += part;
+   }
+  }
+
+  input.value = (finalTranscript + interimTranscript).trim();
+ };
+
+ recognition.onerror = (event) => {
+  let message = "Ses algılanamadı. Mikrofon iznini kontrol et.";
+
+  if(event.error === "not-allowed"){
+   message = "Mikrofon izni verilmedi. Tarayıcı ayarlarından izin ver.";
+  }
+
+  if(event.error === "no-speech"){
+   message = "Konuşma algılanmadı. Tekrar deneyebilirsin.";
+  }
+
+  setVoiceStatus(message,true);
+ };
+
+ recognition.onend = () => {
+  listening = false;
+
+  const button = document.getElementById("voiceButton");
+  button.classList.remove("listening");
+  button.innerHTML = '<i class="fa-solid fa-microphone"></i>';
+  button.title = "Sesli komut";
+
+  if(input.value.trim()){
+   setVoiceStatus("Konuşman yazıya çevrildi. Göndermek için oka bas.");
+  }else{
+   setVoiceStatus("Sesli komut hazır.");
+  }
+ };
+
+ try{
+  recognition.start();
+ }catch(error){
+  listening = false;
+  setVoiceStatus("Mikrofon başlatılamadı. Biraz sonra tekrar dene.",true);
+ }
+}
+
+function setVoiceStatus(message,isError=false){
+ const status = document.getElementById("voiceStatus");
+ status.textContent = message;
+ status.classList.toggle("error",!!isError);
+}
+
+function usePrompt(text){
+ const input = document.getElementById("messageInput");
+ input.value = text;
+ input.focus();
+}
 
 loadCurrentUser();
 </script>
