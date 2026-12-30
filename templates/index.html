@@ -4,24 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070a16">
-<title>LinuxBot — MTAL Yapay Zekâ</title>
+<title>LinuxBot | MTAL Yapay Zekâ</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
 :root{
  --bg:#070a16;
- --panel:rgba(13,19,37,.83);
- --panel2:rgba(19,27,49,.88);
  --line:rgba(150,170,255,.15);
  --text:#f4f6ff;
  --muted:#8d9abb;
  --blue:#5e82ff;
  --purple:#a05cff;
- --cyan:#5bd9ef
 }
 *{box-sizing:border-box}
 html,body{
@@ -44,7 +40,8 @@ button{cursor:pointer}
  background:
  radial-gradient(ellipse at 10% 10%,rgba(53,86,210,.2),transparent 36%),
  radial-gradient(ellipse at 90% 80%,rgba(135,55,205,.18),transparent 38%),
- radial-gradient(ellipse at 55% 105%,rgba(35,157,190,.1),transparent 38%),#070a16
+ radial-gradient(ellipse at 55% 105%,rgba(35,157,190,.1),transparent 38%),
+ #070a16
 }
 .ambient:before{
  content:"";
@@ -54,8 +51,7 @@ button{cursor:pointer}
  background-image:
  linear-gradient(rgba(142,160,255,.09) 1px,transparent 1px),
  linear-gradient(90deg,rgba(142,160,255,.09) 1px,transparent 1px);
- background-size:48px 48px;
- mask-image:linear-gradient(to bottom,black,transparent 90%)
+ background-size:48px 48px
 }
 .orb{
  position:absolute;
@@ -65,25 +61,19 @@ button{cursor:pointer}
  animation:drift 18s ease-in-out infinite
 }
 .orb.a{
- width:390px;
- height:390px;
- left:-160px;
- top:10%;
+ width:390px;height:390px;
+ left:-160px;top:10%;
  background:radial-gradient(circle,rgba(75,104,255,.55),transparent 68%)
 }
 .orb.b{
- width:450px;
- height:450px;
- right:-180px;
- bottom:-170px;
+ width:450px;height:450px;
+ right:-180px;bottom:-170px;
  background:radial-gradient(circle,rgba(166,77,255,.45),transparent 68%);
  animation-delay:-8s
 }
 .orb.c{
- width:260px;
- height:260px;
- left:48%;
- top:-170px;
+ width:260px;height:260px;
+ left:48%;top:-170px;
  background:radial-gradient(circle,rgba(63,210,235,.25),transparent 70%);
  animation-delay:-12s
 }
@@ -91,6 +81,21 @@ button{cursor:pointer}
  0%,100%{transform:translate(0,0) scale(1)}
  50%{transform:translate(28px,-30px) scale(1.1)}
 }
+@keyframes rise{
+ from{opacity:0;transform:translateY(9px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes pulse{
+ 50%{box-shadow:0 0 0 9px rgba(225,76,121,.04)}
+}
+@keyframes glow{
+ 50%{box-shadow:0 0 48px rgba(118,99,255,.5)}
+}
+@keyframes authIn{
+ from{opacity:0;transform:translateY(18px) scale(.98)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
 .layout{
  position:relative;
  z-index:1;
@@ -120,8 +125,7 @@ button{cursor:pointer}
  padding:3px 5px 23px
 }
 .logo{
- width:43px;
- height:43px;
+ width:43px;height:43px;
  display:grid;
  place-items:center;
  flex:none;
@@ -129,20 +133,11 @@ button{cursor:pointer}
  color:white;
  font-size:18px;
  background:linear-gradient(135deg,#5687ff,#a05cff 70%,#55d6e9);
- box-shadow:0 8px 24px rgba(100,105,255,.3);
- position:relative
-}
-.logo:after{
- content:"";
- position:absolute;
- inset:-4px;
- border:1px solid rgba(147,161,255,.2);
- border-radius:17px
+ box-shadow:0 8px 24px rgba(100,105,255,.3)
 }
 .brand h1{
  font:700 17px 'Space Grotesk',sans-serif;
- margin:0;
- letter-spacing:-.5px
+ margin:0
 }
 .brand small{
  display:block;
@@ -164,20 +159,15 @@ button{cursor:pointer}
  font-size:12px;
  font-weight:700;
  background:linear-gradient(110deg,#367ef0,#655ef0 58%,#9859e7);
- box-shadow:0 8px 22px rgba(78,101,239,.23);
  transition:.2s
 }
-.new-chat:hover{
- transform:translateY(-2px);
- filter:brightness(1.1)
-}
+.new-chat:hover{transform:translateY(-2px);filter:brightness(1.1)}
 .side-label{
  margin:25px 9px 10px;
  color:#69789f;
  font-size:9px;
  font-weight:700;
- letter-spacing:1.7px;
- text-transform:uppercase
+ letter-spacing:1.7px
 }
 .nav-item{
  display:flex;
@@ -188,20 +178,14 @@ button{cursor:pointer}
  border:1px solid transparent;
  border-radius:11px;
  color:#a5b0d0;
- font-size:12px;
- text-decoration:none
+ font-size:12px
 }
 .nav-item.active{
  border-color:rgba(114,143,255,.18);
  background:linear-gradient(100deg,rgba(61,110,231,.25),rgba(112,78,200,.12));
  color:#fff
 }
-.nav-item i{
- width:17px;
- text-align:center;
- color:#8497d3
-}
-.nav-item.active i{color:#8eb8ff}
+.nav-item i{width:17px;text-align:center;color:#8497d3}
 .side-spacer{flex:1}
 .side-card{
  padding:14px;
@@ -210,8 +194,7 @@ button{cursor:pointer}
  background:linear-gradient(145deg,rgba(45,60,107,.28),rgba(28,25,67,.24))
 }
 .side-card .card-icon{
- width:32px;
- height:32px;
+ width:32px;height:32px;
  display:grid;
  place-items:center;
  border-radius:10px;
@@ -220,12 +203,7 @@ button{cursor:pointer}
  margin-bottom:10px
 }
 .side-card strong{display:block;font-size:11px}
-.side-card p{
- font-size:10px;
- line-height:1.55;
- color:#8794b7;
- margin:5px 0 0
-}
+.side-card p{font-size:10px;line-height:1.55;color:#8794b7;margin:5px 0 0}
 .account{
  display:flex;
  align-items:center;
@@ -235,8 +213,7 @@ button{cursor:pointer}
  border-top:1px solid rgba(150,170,255,.1)
 }
 .account-avatar{
- width:33px;
- height:33px;
+ width:33px;height:33px;
  display:grid;
  place-items:center;
  border-radius:11px;
@@ -254,19 +231,13 @@ button{cursor:pointer}
 }
 .account-info small{color:#7e8bad;font-size:9px}
 .logout{
- width:32px;
- height:32px;
+ width:32px;height:32px;
  border:1px solid var(--line);
  border-radius:10px;
  background:rgba(38,48,78,.5);
  color:#aeb9d8
 }
-.main{
- display:flex;
- flex-direction:column;
- min-width:0;
- min-height:0
-}
+.main{display:flex;flex-direction:column;min-width:0;min-height:0}
 .topbar{
  height:66px;
  display:flex;
@@ -280,37 +251,21 @@ button{cursor:pointer}
  backdrop-filter:blur(22px)
 }
 .page-title{display:flex;align-items:center;gap:11px}
-.page-title .mini-icon{
- width:34px;
- height:34px;
+.mini-icon{
+ width:34px;height:34px;
  display:grid;
  place-items:center;
  border-radius:11px;
  background:rgba(95,125,255,.14);
  color:#9cb0ff
 }
-.page-title strong{
- display:block;
- font:600 13px 'Space Grotesk',sans-serif
-}
-.page-title small{
- display:block;
- margin-top:3px;
- color:#8190b4;
- font-size:10px
-}
+.page-title strong{display:block;font:600 13px 'Space Grotesk',sans-serif}
+.page-title small{display:block;margin-top:3px;color:#8190b4;font-size:10px}
 .top-right{display:flex;align-items:center;gap:10px}
-.online{
- display:flex;
- align-items:center;
- gap:7px;
- color:#80ddb9;
- font-size:10px
-}
+.online{display:flex;align-items:center;gap:7px;color:#80ddb9;font-size:10px}
 .online:before{
  content:"";
- width:6px;
- height:6px;
+ width:6px;height:6px;
  border-radius:50%;
  background:#5de0ac;
  box-shadow:0 0 10px #5de0ac
@@ -351,8 +306,7 @@ button{cursor:pointer}
  animation:rise .65s ease both
 }
 .hero-orb{
- width:82px;
- height:82px;
+ width:82px;height:82px;
  margin:0 auto 22px;
  display:grid;
  place-items:center;
@@ -361,11 +315,8 @@ button{cursor:pointer}
  font-size:30px;
  background:radial-gradient(circle at 35% 25%,rgba(112,226,255,.8),rgba(90,110,255,.6) 42%,rgba(143,74,255,.55) 72%);
  border:1px solid rgba(170,185,255,.4);
- box-shadow:0 0 30px rgba(89,126,255,.35),inset 0 0 25px rgba(255,255,255,.14);
+ box-shadow:0 0 30px rgba(89,126,255,.35);
  animation:glow 4s ease-in-out infinite
-}
-@keyframes glow{
- 50%{box-shadow:0 0 48px rgba(118,99,255,.5),inset 0 0 25px rgba(255,255,255,.18)}
 }
 .welcome h2{
  font:600 clamp(24px,3vw,35px) 'Space Grotesk',sans-serif;
@@ -402,12 +353,10 @@ button{cursor:pointer}
 }
 .suggestion:hover{
  transform:translateY(-2px);
- border-color:rgba(133,154,255,.42);
- background:rgba(48,60,105,.6)
+ border-color:rgba(133,154,255,.42)
 }
 .suggestion i{
- width:34px;
- height:34px;
+ width:34px;height:34px;
  display:grid;
  place-items:center;
  flex:none;
@@ -416,13 +365,7 @@ button{cursor:pointer}
  color:#a7b8ff
 }
 .suggestion strong{display:block;font-size:11px}
-.suggestion small{
- display:block;
- margin-top:3px;
- color:#8592b4;
- font-size:9px;
- line-height:1.4
-}
+.suggestion small{display:block;margin-top:3px;color:#8592b4;font-size:9px}
 .message{
  display:flex;
  align-items:flex-start;
@@ -432,8 +375,7 @@ button{cursor:pointer}
 }
 .message.user{justify-content:flex-end}
 .avatar{
- width:34px;
- height:34px;
+ width:34px;height:34px;
  flex:none;
  display:grid;
  place-items:center;
@@ -469,15 +411,9 @@ button{cursor:pointer}
  margin-top:9px
 }
 .typing{padding:10px 5px;color:#aab5d7;font-size:11px}
- .composer-wrap{padding-top:14px}
-.voice-status{
- min-height:17px;
- padding:0 7px 8px;
- color:#8190b4;
- font-size:10px
-}
+.composer-wrap{padding-top:14px}
+.voice-status{min-height:17px;padding:0 7px 8px;color:#8190b4;font-size:10px}
 .voice-status.error{color:#ff91a6}
-
 .composer{
  display:flex;
  align-items:center;
@@ -489,13 +425,9 @@ button{cursor:pointer}
  box-shadow:0 12px 35px rgba(0,0,0,.17);
  transition:.2s
 }
-.composer:focus-within{
- border-color:rgba(125,142,255,.52);
- box-shadow:0 0 0 4px rgba(104,119,255,.07)
-}
+.composer:focus-within{border-color:rgba(125,142,255,.52)}
 .action-btn{
- width:43px;
- height:43px;
+ width:43px;height:43px;
  flex:none;
  border:1px solid rgba(151,166,255,.15);
  border-radius:13px;
@@ -504,11 +436,7 @@ button{cursor:pointer}
  font-size:15px;
  transition:.2s
 }
-.action-btn:hover{
- transform:translateY(-2px);
- background:rgba(75,88,151,.55);
- color:white
-}
+.action-btn:hover{transform:translateY(-2px);background:rgba(75,88,151,.55);color:white}
 #messageInput{
  flex:1;
  min-width:0;
@@ -523,21 +451,15 @@ button{cursor:pointer}
 .send-btn{
  border:0;
  background:linear-gradient(135deg,#637aff,#9a5ce9);
- color:white;
- box-shadow:0 7px 20px rgba(113,101,255,.25)
+ color:white
 }
 .voice-btn.listening{
  color:#fff;
  border-color:rgba(255,104,140,.6);
  background:linear-gradient(135deg,#e14c79,#9b4caa);
- box-shadow:0 0 0 5px rgba(225,76,121,.1);
  animation:pulse 1.2s infinite
 }
-@keyframes pulse{
- 50%{box-shadow:0 0 0 9px rgba(225,76,121,.04)}
-}
 .action-btn:disabled{opacity:.45;cursor:not-allowed}
-
 .preview-area{display:none;padding:4px 8px 12px}
 .preview-wrap{position:relative;display:inline-block}
 .preview-wrap img{
@@ -553,13 +475,28 @@ button{cursor:pointer}
  border:0;border-radius:50%;
  background:#e04e70;color:white
 }
-.footer{
- text-align:center;
- padding:9px 5px 0;
- color:#637091;
- font-size:9px;
- letter-spacing:1px
+.speak-btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ width:32px;height:32px;
+ margin-top:10px;
+ border:1px solid rgba(150,170,255,.2);
+ border-radius:10px;
+ background:rgba(100,120,200,.15);
+ color:#aebfff;
+ cursor:pointer;
+ transition:.2s
 }
+.speak-btn:hover{
+ background:rgba(100,120,255,.3);
+ color:white;
+ transform:scale(1.06)
+}
+.speak-btn.speaking{color:white;background:#7959d9}
+.footer{text-align:center;padding:9px 5px 0;color:#637091;font-size:9px;letter-spacing:1px}
+
+/* GİRİŞ EKRANI */
 #authScreen{
  position:fixed;
  inset:0;
@@ -580,7 +517,7 @@ button{cursor:pointer}
  border:1px solid rgba(162,174,255,.23);
  border-radius:27px;
  background:rgba(14,19,39,.96);
- box-shadow:0 35px 110px rgba(0,0,0,.5),0 0 65px rgba(103,111,255,.12);
+ box-shadow:0 35px 110px rgba(0,0,0,.5);
  animation:authIn .55s ease both
 }
 .auth-art{
@@ -592,21 +529,6 @@ button{cursor:pointer}
  padding:35px;
  background:radial-gradient(ellipse at 50% 35%,rgba(167,83,255,.52),transparent 45%),linear-gradient(145deg,#21105b,#351179 48%,#111b50)
 }
-.auth-art:before,.auth-art:after{
- content:"";
- position:absolute;
- border:1px solid rgba(210,181,255,.22);
- transform:rotate(-25deg);
- border-radius:35px
-}
-.auth-art:before{
- width:300px;height:300px;
- left:-100px;bottom:-120px
-}
-.auth-art:after{
- width:240px;height:240px;
- right:-100px;top:-80px
-}
 .art-logo{
  position:relative;
  z-index:1;
@@ -616,59 +538,18 @@ button{cursor:pointer}
  border:1px solid rgba(255,255,255,.25);
  border-radius:20px;
  background:rgba(255,255,255,.1);
- box-shadow:0 0 40px rgba(188,107,255,.35);
  font-size:26px
 }
 .art-copy{position:relative;z-index:1}
-.art-copy h3{
- font:600 30px 'Space Grotesk',sans-serif;
- line-height:1.16;
- margin:0 0 12px
-}
-.art-copy p{
- max-width:280px;
- color:#d4c9f4;
- font-size:12px;
- line-height:1.7;
- margin:0
-}
-.art-foot{
- position:relative;
- z-index:1;
- color:#c5b4ec;
- font-size:9px;
- letter-spacing:1.5px
-}
-.auth-form{
- display:flex;
- flex-direction:column;
- justify-content:center;
- padding:42px
-}
-.auth-kicker{
- color:#a58bff;
- font-size:9px;
- font-weight:700;
- letter-spacing:2px;
- text-transform:uppercase
-}
-.auth-form h2{
- font:700 29px 'Space Grotesk',sans-serif;
- margin:10px 0 7px
-}
-.auth-form>p{
- font-size:12px;
- color:#8995b7;
- margin:0 0 26px
-}
+.art-copy h3{font:600 30px 'Space Grotesk',sans-serif;line-height:1.16;margin:0 0 12px}
+.art-copy p{max-width:280px;color:#d4c9f4;font-size:12px;line-height:1.7;margin:0}
+.art-foot{position:relative;z-index:1;color:#c5b4ec;font-size:9px;letter-spacing:1.5px}
+.auth-form{display:flex;flex-direction:column;justify-content:center;padding:42px}
+.auth-kicker{color:#a58bff;font-size:9px;font-weight:700;letter-spacing:2px}
+.auth-form h2{font:700 29px 'Space Grotesk',sans-serif;margin:10px 0 7px}
+.auth-form>p{font-size:12px;color:#8995b7;margin:0 0 26px}
 .auth-field{position:relative;margin:10px 0}
-.auth-field i{
- position:absolute;
- left:14px;top:50%;
- transform:translateY(-50%);
- color:#8795c0;
- font-size:13px
-}
+.auth-field i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#8795c0;font-size:13px}
 .auth-field input{
  width:100%;
  padding:14px 14px 14px 42px;
@@ -676,13 +557,9 @@ button{cursor:pointer}
  border-radius:12px;
  background:rgba(7,12,27,.68);
  color:white;
- outline:0;
- transition:.2s
+ outline:0
 }
-.auth-field input:focus{
- border-color:#7889ff;
- box-shadow:0 0 0 4px rgba(111,127,255,.1)
-}
+.auth-field input:focus{border-color:#7889ff}
 .auth-field input::placeholder{color:#7380a2}
 #authButton{
  width:100%;
@@ -692,13 +569,7 @@ button{cursor:pointer}
  border-radius:12px;
  color:white;
  font-weight:700;
- background:linear-gradient(110deg,#627aff,#965be8);
- box-shadow:0 9px 24px rgba(109,103,255,.23);
- transition:.2s
-}
-#authButton:hover{
- transform:translateY(-2px);
- filter:brightness(1.1)
+ background:linear-gradient(110deg,#627aff,#965be8)
 }
 #switchButton{
  width:100%;
@@ -710,27 +581,9 @@ button{cursor:pointer}
  color:#b8c2e4;
  font-size:11px
 }
-#error{
- color:#ff91a6;
- font-size:11px;
- text-align:center;
- min-height:18px;
- margin-top:9px
-}
-.auth-safe{
- margin-top:22px;
- text-align:center;
- color:#647092;
- font-size:9px
-}
-@keyframes rise{
- from{opacity:0;transform:translateY(9px)}
- to{opacity:1;transform:translateY(0)}
-}
-@keyframes authIn{
- from{opacity:0;transform:translateY(18px) scale(.98)}
- to{opacity:1;transform:translateY(0) scale(1)}
-}
+#error{color:#ff91a6;font-size:11px;text-align:center;min-height:18px;margin-top:9px}
+.auth-safe{margin-top:22px;text-align:center;color:#647092;font-size:9px}
+
 @media(max-width:850px){
  .layout{grid-template-columns:74px minmax(0,1fr);padding:10px;gap:10px}
  .sidebar{align-items:center;padding:13px 8px}
@@ -738,7 +591,6 @@ button{cursor:pointer}
  .brand>div:last-child,.new-chat span,.side-label,.nav-item span,.side-card,.account-info,.logout{display:none}
  .new-chat{width:44px;height:44px;padding:0}
  .nav-item{width:44px;height:43px;justify-content:center;padding:0}
- .nav-item i{font-size:15px}
  .account{margin-top:auto}
  .account-avatar{width:38px;height:38px}
  .auth-box{grid-template-columns:.8fr 1fr}
@@ -749,33 +601,28 @@ button{cursor:pointer}
  body{height:100dvh}
  .layout{grid-template-columns:1fr;padding:8px}
  .sidebar{display:none}
- .topbar{height:56px;padding:0 13px;border-radius:15px}
- .chat-shell{margin-top:9px;padding:10px;border-radius:17px}
- .chat{padding:8px 3px}
+ .topbar{height:56px;padding:0 13px}
+ .chat-shell{margin-top:9px;padding:10px}
  .welcome{margin-top:6vh}
  .suggestions{grid-template-columns:1fr;margin-top:20px;gap:7px}
- .suggestion{padding:10px}
  .suggestion:nth-child(n+3){display:none}
  .bubble{max-width:88%;font-size:12px;padding:11px 13px}
  .composer{gap:5px;padding:7px}
- .action-btn{width:38px;height:40px;border-radius:11px}
+ .action-btn{width:38px;height:40px}
  #messageInput{font-size:12px;padding:10px 4px}
  .top-pill{display:none}
  .auth-box{display:block;width:min(430px,96vw);min-height:0}
  .auth-art{display:none}
  .auth-form{padding:35px 25px}
- .auth-form h2{font-size:26px}
 }
 @media(prefers-reduced-motion:reduce){
- *,*:before,*:after{
-  animation-duration:.01ms!important;
-  animation-iteration-count:1!important;
-  scroll-behavior:auto!important
- }
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
 </style>
 </head>
+
 <body>
+
 <div class="ambient">
  <div class="orb a"></div>
  <div class="orb b"></div>
@@ -811,6 +658,7 @@ button{cursor:pointer}
   </div>
  </div>
 </div>
+
 <div class="layout">
  <aside class="sidebar">
   <div class="brand">
@@ -839,7 +687,7 @@ button{cursor:pointer}
    <div class="account-avatar"><i class="fa-solid fa-user"></i></div>
    <div class="account-info">
     <strong id="sideUsername">Kullanıcı</strong>
-    <small>Ücretsiz hesap</small>
+    <small>Hesap</small>
    </div>
    <button class="logout" onclick="logout()" title="Çıkış yap">
     <i class="fa-solid fa-arrow-right-from-bracket"></i>
@@ -868,15 +716,14 @@ button{cursor:pointer}
      <div class="hero-orb"><i class="fa-solid fa-atom"></i></div>
      <h2>Merhaba! Bugün ne yapıyoruz?</h2>
      <p>Ben LinuxBot. Kodlama, teknoloji, okul ve merak ettiğin konularda sana yardımcı olmaya hazırım.</p>
-
      <div class="suggestions">
       <button class="suggestion" onclick="usePrompt('C# programlamayı örneklerle açıkla.')">
        <i class="fa-solid fa-code"></i>
-       <span><strong>Kodlama desteği</strong><small>Birlikte kod yazalım ve hataları çözelim.</small></span>
+       <span><strong>Kodlama desteği</strong><small>Birlikte kod yazalım.</small></span>
       </button>
       <button class="suggestion" onclick="usePrompt('Yüklediğim görseli inceleyip açıklar mısın?')">
        <i class="fa-regular fa-image"></i>
-       <span><strong>Görsel analizi</strong><small>Bir resim yükle ve hakkında soru sor.</small></span>
+       <span><strong>Görsel analizi</strong><small>Bir resim yükle ve sor.</small></span>
       </button>
       <button class="suggestion" onclick="usePrompt('Bugün çalışmam için kısa bir çalışma planı hazırla.')">
        <i class="fa-solid fa-graduation-cap"></i>
@@ -884,29 +731,26 @@ button{cursor:pointer}
       </button>
       <button class="suggestion" onclick="toggleVoice()">
        <i class="fa-solid fa-microphone"></i>
-       <span><strong>Sesli komut</strong><small>Konuş, LinuxBot söylediklerini yazıya çevirsin.</small></span>
+       <span><strong>Sesli komut</strong><small>Konuşarak mesaj yaz.</small></span>
       </button>
      </div>
     </div>
    </main>
 
    <div class="composer-wrap">
-    <div class="voice-status" id="voiceStatus">Sesli komut hazır. Mikrofon düğmesine basarak konuşabilirsin.</div>
+    <div class="voice-status" id="voiceStatus">Sesli komut hazır.</div>
     <section class="composer">
      <div class="preview-area" id="previewArea">
       <div class="preview-wrap">
        <img id="previewImage" alt="Seçilen resim">
-       <button class="remove-image" onclick="removeImage()">
-        <i class="fa-solid fa-xmark"></i>
-       </button>
+       <button class="remove-image" onclick="removeImage()"><i class="fa-solid fa-xmark"></i></button>
       </div>
      </div>
-
      <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" hidden>
      <button class="action-btn" onclick="document.getElementById('imageInput').click()" title="Resim ekle">
       <i class="fa-regular fa-image"></i>
      </button>
-     <input id="messageInput" placeholder="LinuxBot'a mesaj yaz veya mikrofonla konuş..." autocomplete="off">
+     <input id="messageInput" placeholder="LinuxBot'a mesaj yaz..." autocomplete="off">
      <button class="action-btn voice-btn" id="voiceButton" onclick="toggleVoice()" title="Sesli komut">
       <i class="fa-solid fa-microphone"></i>
      </button>
@@ -925,6 +769,9 @@ let registerMode = false;
 let selectedImage = null;
 let previewUrl = null;
 let sending = false;
+let recognition = null;
+let listening = false;
+let currentSpeakButton = null;
 
 function toggleAuthMode(){
  registerMode = !registerMode;
@@ -933,7 +780,7 @@ function toggleAuthMode(){
   registerMode ? "Hesap Oluştur" : "Giriş Yap";
 
  document.getElementById("switchButton").textContent =
-  registerMode ? "Giriş ekranına dön" : "Hesap oluştur";
+  registerMode ? "Giriş ekranına dön" : "Yeni misin? Hesap oluştur";
 
  document.getElementById("authHeading").textContent =
   registerMode ? "Hesabını oluştur." : "Tekrar hoş geldin.";
@@ -1048,6 +895,15 @@ function addMessage(text,sender,imageUrl=null){
   const textNode = document.createElement("div");
   textNode.textContent = text;
   bubble.appendChild(textNode);
+
+  if(sender !== "user"){
+   const speakButton = document.createElement("button");
+   speakButton.className = "speak-btn";
+   speakButton.title = "Cevabı sesli oku";
+   speakButton.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+   speakButton.onclick = () => speakText(text,speakButton);
+   bubble.appendChild(speakButton);
+  }
  }
 
  if(imageUrl){
@@ -1166,7 +1022,7 @@ async function sendMessage(){
   }
  }catch(e){
   removeTypingIndicator();
-  addMessage("Bir bağlantı hatası oluştu. Lütfen tekrar dene.","assistant");
+  addMessage("Bağlantı hatası oluştu. Lütfen tekrar dene.","assistant");
   input.value = text;
  }finally{
   sending = false;
@@ -1206,16 +1062,19 @@ document.getElementById("messageInput").addEventListener("keydown",function(e){
  }
 });
 
-// Türkçe sesli komut
-let recognition = null;
-let listening = false;
+function usePrompt(text){
+ const input = document.getElementById("messageInput");
+ input.value = text;
+ input.focus();
+}
 
+// MİKROFONLA TÜRKÇE KONUŞMA
 function toggleVoice(){
  const SpeechRecognition =
   window.SpeechRecognition || window.webkitSpeechRecognition;
 
  if(!SpeechRecognition){
-  setVoiceStatus("Bu tarayıcı sesli komutu desteklemiyor. Chrome kullanabilirsin.",true);
+  setVoiceStatus("Tarayıcın sesli komutu desteklemiyor. Chrome kullanabilirsin.",true);
   return;
  }
 
@@ -1236,8 +1095,7 @@ function toggleVoice(){
   listening = true;
   document.getElementById("voiceButton").classList.add("listening");
   document.getElementById("voiceButton").innerHTML = '<i class="fa-solid fa-stop"></i>';
-  document.getElementById("voiceButton").title = "Dinlemeyi durdur";
-  setVoiceStatus("Seni dinliyorum… konuşabilirsin.");
+  setVoiceStatus("Seni dinliyorum... Konuşabilirsin.");
  };
 
  recognition.onresult = (event) => {
@@ -1276,7 +1134,6 @@ function toggleVoice(){
   const button = document.getElementById("voiceButton");
   button.classList.remove("listening");
   button.innerHTML = '<i class="fa-solid fa-microphone"></i>';
-  button.title = "Sesli komut";
 
   if(input.value.trim()){
    setVoiceStatus("Konuşman yazıya çevrildi. Göndermek için oka bas.");
@@ -1289,7 +1146,7 @@ function toggleVoice(){
   recognition.start();
  }catch(error){
   listening = false;
-  setVoiceStatus("Mikrofon başlatılamadı. Biraz sonra tekrar dene.",true);
+  setVoiceStatus("Mikrofon başlatılamadı. Tekrar dene.",true);
  }
 }
 
@@ -1299,10 +1156,63 @@ function setVoiceStatus(message,isError=false){
  status.classList.toggle("error",!!isError);
 }
 
-function usePrompt(text){
- const input = document.getElementById("messageInput");
- input.value = text;
- input.focus();
+// LINUXBOT SESLİ YANIT
+function speakText(text,button){
+ if(!("speechSynthesis" in window)){
+  alert("Tarayıcın seslendirme özelliğini desteklemiyor.");
+  return;
+ }
+
+ window.speechSynthesis.cancel();
+
+ if(currentSpeakButton){
+  currentSpeakButton.classList.remove("speaking");
+  currentSpeakButton.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+ }
+
+ const speech = new SpeechSynthesisUtterance(text);
+ speech.lang = "tr-TR";
+ speech.rate = 1;
+ speech.pitch = 1;
+ speech.volume = 1;
+
+ const voices = window.speechSynthesis.getVoices();
+ const turkishVoice = voices.find(v =>
+  v.lang.toLowerCase().startsWith("tr")
+ );
+
+ if(turkishVoice){
+  speech.voice = turkishVoice;
+ }
+
+ currentSpeakButton = button;
+ button.classList.add("speaking");
+ button.innerHTML = '<i class="fa-solid fa-stop"></i>';
+
+ speech.onend = () => {
+  button.classList.remove("speaking");
+  button.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+  currentSpeakButton = null;
+ };
+
+ speech.onerror = () => {
+  button.classList.remove("speaking");
+  button.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+  currentSpeakButton = null;
+ };
+
+ button.onclick = () => {
+  if(window.speechSynthesis.speaking){
+   window.speechSynthesis.cancel();
+   button.classList.remove("speaking");
+   button.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+   currentSpeakButton = null;
+  }else{
+   speakText(text,button);
+  }
+ };
+
+ window.speechSynthesis.speak(speech);
 }
 
 loadCurrentUser();
